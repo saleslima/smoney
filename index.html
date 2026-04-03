@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="s.money">
+  <title>s.money - Controle de Gastos</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Controle de Gastos Mensais</h1>
+      <div class="header-actions">
+        <button id="install-btn" class="install-btn" style="display: none;">📲 Instalar</button>
+        <button id="dark-mode-toggle" class="dark-mode-btn">🌙</button>
+      </div>
+    </header>
+
+    <section class="period-selector">
+      <div class="period-field">
+        <label for="year">Ano</label>
+        <input type="number" id="year" min="2020" max="2100">
+      </div>
+      <div class="period-field">
+        <label for="month">Mês</label>
+        <select id="month">
+          <option value="1">Janeiro</option>
+          <option value="2">Fevereiro</option>
+          <option value="3">Março</option>
+          <option value="4">Abril</option>
+          <option value="5">Maio</option>
+          <option value="6">Junho</option>
+          <option value="7">Julho</option>
+          <option value="8">Agosto</option>
+          <option value="9">Setembro</option>
+          <option value="10">Outubro</option>
+          <option value="11">Novembro</option>
+          <option value="12">Dezembro</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="income-section">
+      <label for="income">Renda Mensal (R$)</label>
+      <input type="number" id="income" placeholder="0,00" step="0.01" min="0">
+    </section>
+
+    <section class="summary">
+      <div class="summary-card">
+        <span class="label">Total de Gastos</span>
+        <span class="value" id="total-expenses">R$ 0,00</span>
+      </div>
+      <div class="summary-card">
+        <span class="label">Saldo Mensal</span>
+        <span class="value" id="balance">R$ 0,00</span>
+      </div>
+      <div class="summary-card">
+        <span class="label">Comprometimento</span>
+        <span class="value" id="commitment">0%</span>
+      </div>
+    </section>
+
+    <div id="categories"></div>
+
+    <section class="actions">
+      <button id="examples-btn" class="btn-secondary">Exemplos</button>
+      <button id="compare-btn" class="btn-secondary">📊 Comparar Períodos</button>
+      <button id="clear-btn" class="btn-secondary">Limpar Dados</button>
+      <button id="restore-btn" class="btn-secondary">Restaurar Exemplos</button>
+    </section>
+
+    <div id="compare-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Comparar Períodos</h2>
+          <button class="modal-close" data-modal="compare-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="compare-selectors">
+            <div class="compare-period">
+              <h3>Período 1</h3>
+              <select id="compare-month1"></select>
+              <input type="number" id="compare-year1" min="2020" max="2100">
+            </div>
+            <div class="compare-period">
+              <h3>Período 2</h3>
+              <select id="compare-month2"></select>
+              <input type="number" id="compare-year2" min="2020" max="2100">
+            </div>
+          </div>
+          <div id="comparison-result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="examples-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Exemplos de Categorias de Gastos</h2>
+          <button class="modal-close" data-modal="examples-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <table class="examples-table">
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Tipo de Gasto</th>
+                <th>Descrição/Exemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Moradia</td>
+                <td>Fixo</td>
+                <td>Aluguel, condomínio, IPTU</td>
+              </tr>
+              <tr>
+                <td>Serviços básicos</td>
+                <td>Fixo</td>
+                <td>Água, luz, gás, internet</td>
+              </tr>
+              <tr>
+                <td>Alimentação</td>
+                <td>Variável</td>
+                <td>Supermercado, feira, padaria</td>
+              </tr>
+              <tr>
+                <td>Transporte</td>
+                <td>Variável</td>
+                <td>Combustível, transporte público</td>
+              </tr>
+              <tr>
+                <td>Saúde</td>
+                <td>Variável</td>
+                <td>Plano de saúde, remédios, consultas</td>
+              </tr>
+              <tr>
+                <td>Educação</td>
+                <td>Fixo</td>
+                <td>Escola, cursos, material didático</td>
+              </tr>
+              <tr>
+                <td>Lazer</td>
+                <td>Supérfluo</td>
+                <td>Cinema, restaurantes, viagens</td>
+              </tr>
+              <tr>
+                <td>Roupas/Acessórios</td>
+                <td>Supérfluo</td>
+                <td>Vestuário, calçados</td>
+              </tr>
+              <tr>
+                <td>Investimentos</td>
+                <td>Financeiro</td>
+                <td>Poupança, previdência, reserva</td>
+              </tr>
+              <tr>
+                <td>Dívidas/Empréstimos</td>
+                <td>Financeiro</td>
+                <td>Cartão de crédito, financiamentos</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-scroll">
+      <span>Criado por Simone Sampaio</span>
+      <span>Criado por Simone Sampaio</span>
+      <span>Criado por Simone Sampaio</span>
+      <span>Criado por Simone Sampaio</span>
+      <span>Criado por Simone Sampaio</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
