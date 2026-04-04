@@ -2,7 +2,7 @@
   "name": "s.money - Controle de Gastos",
   "short_name": "s.money",
   "description": "Controle de gastos mensais",
-  "start_url": "/",
+  "start_url": "https://saleslima.github.io/smoney/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1a1a1a",

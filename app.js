@@ -187,7 +187,7 @@ class ExpenseTracker {
       const examplesText = category.examples ? `<div class="category-examples">${category.examples}</div>` : '';
       
       categoryEl.innerHTML = `
-        <div class="category-header">
+        <div class="category-header" data-category="${categoryId}">
           <h2>
             <div>${category.name}</div>
             ${examplesText}
@@ -322,7 +322,6 @@ class ExpenseTracker {
         const index = parseInt(e.target.dataset.index);
         this.data.categories[categoryId].items[index].value = parseFloat(e.target.value) || 0;
         this.saveData();
-        this.renderCategories();
       }
     });
 
@@ -394,6 +393,15 @@ class ExpenseTracker {
     document.getElementById('balance').style.color = balance >= 0 ? '#1a1a1a' : '#d32f2f';
     document.getElementById('commitment').textContent = `${commitment.toFixed(1)}%`;
     document.getElementById('commitment').style.color = commitment > 100 ? '#d32f2f' : '#1a1a1a';
+    
+    // Update category totals without re-rendering
+    Object.keys(this.data.categories).forEach(categoryId => {
+      const total = this.getCategoryTotal(categoryId);
+      const totalEl = document.querySelector(`.category-header[data-category="${categoryId}"] .category-total`);
+      if (totalEl) {
+        totalEl.textContent = `R$ ${this.formatMoney(total)}`;
+      }
+    });
   }
 
   formatMoney(value) {
